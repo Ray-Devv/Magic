@@ -1,0 +1,52 @@
+{% extends "base.twig" %}
+
+{% block title %}{% if id is defined %}Modifier une carte{% else %}Ajouter une carte{% endif %}{% endblock %}
+
+{% block maincontent %}
+    {% if id is defined %}
+        <h1>Modifier une carte</h1>
+    {% else %}
+        <h1>Ajouter une carte</h1>
+    {% endif %}
+
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
+    <form class="form-card" action="index.php?action=add-card" method="post">
+        <label for="card-name">Nom</label>
+        <input type="text" id="card-name" name="card-name" required>
+
+        <label for="card-cost">Coût</label>
+        <input type="text" id="card-cost" name="card-cost" required>
+
+        <label for="card-types">Types</label>
+        <input type="text" id="card-types" name="card-types" required>
+
+        <label for="card-textbox">Texte</label>
+        <textarea id="card-textbox" name="card-textbox"></textarea>
+
+        <label for="card-flavortext">Flavor text</label>
+        <textarea id="card-flavortext" name="card-flavortext"></textarea>
+
+        <label for="card-extension">Extension</label>
+        <input type="text" id="card-extension" name="card-extension" required>
+
+        <label for="card-illustrator">Illustrateur</label>
+        <input type="text" id="card-illustrator" name="card-illustrator">
+
+        <label for="card-rarity">Rareté</label>
+        <input type="text" id="card-rarity" name="card-rarity" required>
+
+        <label for="card-url-img">Image (url)</label>
+        <input type="text" id="card-url-img" name="card-url-img" required>
+
+        <label for="card-power">Force</label>
+        <input type="number" id="card-power" name="card-power">
+
+        <label for="card-toughness">Endurance</label>
+        <input type="number" id="card-toughness" name="card-toughness">
+
+        <button type="submit">Valider</button>
+    </form>
+{% endblock %}

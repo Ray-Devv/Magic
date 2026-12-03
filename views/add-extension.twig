@@ -1,0 +1,17 @@
+{% extends "base.twig" %}
+
+{% block title %}Ajouter une extension{% endblock %}
+
+{% block maincontent %}
+    <h1>Ajouter une extension</h1>
+
+    <form class="form-card" action="index.php?action=add-card-extension" method="post">
+        <label for="extension-name">Nom</label>
+        <input type="text" id="extension-name" name="extension-name" required>
+
+        <label for="extension-code">Code</label>
+        <input type="text" id="extension-code" name="extension-code" required>
+
+        <button type="submit">Valider</button>
+    </form>
+{% endblock %}

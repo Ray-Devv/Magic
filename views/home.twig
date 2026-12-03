@@ -5,6 +5,10 @@
 {% block maincontent %}
     <h1>Collection de {{ username }}</h1>
 
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
     <table>
         <thead>
             <tr>

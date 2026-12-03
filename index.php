@@ -3,7 +3,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 use Twig\Environment;
 use Twig\Extension\DebugExtension;
 use Twig\Loader\FilesystemLoader;
-use Controllers\MainController;
+use Controllers\Router\Router;
 
 
 
@@ -18,12 +18,7 @@ $twig = new Environment($loader, [
 
 $twig->addExtension(new DebugExtension());
 
-$controller = new MainController($twig);
-$controller->index();
+$router = new Router($twig);
+$router->routing($_GET, $_POST);
 
 ?>
-
-
-
-
-
